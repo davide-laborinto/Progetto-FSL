@@ -1,0 +1,8 @@
+git add . 
+Aggiunge tutte le modifiche fatte e le rende pronte al commit
+
+git commit -m "Commento"
+Conferma le modifiche fatte e aggiunge un commento 
+
+git push
+Manda le modifiche al repository
