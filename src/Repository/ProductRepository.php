@@ -19,10 +19,11 @@ class ProductRepository extends ServiceEntityRepository
     /**
      * @return Product[]
      */
+    // Xiao: Questo metodo si usa per ottenere tutti i prodotti ordinati per nome ascendente, query del database.
     public function findAllOrderedByName(): array
     {
         return $this->createQueryBuilder('p')
-            ->orderBy('p.name', 'ASC')
+            ->orderBy('p.name', 'ASC') 
             ->getQuery()
             ->getResult();
     }

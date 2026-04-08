@@ -18,11 +18,13 @@ class ProductService
     /**
      * @return Product[]
      */
+    // Xiao: Questo metodo si usa per ottenere la lista di tutti i prodotti del database e restituirla come array di oggetti Product chiamando il metodo findAllOrderedByName() del ProductRepository.
     public function list(): array
     {
         return $this->productRepository->findAllOrderedByName();
     }
 
+    // Xiao: Questo metodo si usa per creare un nuovo prodotto nel database a partire dai dati forniti in un oggetto ProductInput.
     public function create(ProductInput $input): Product
     {
         $product = (new Product())
@@ -30,12 +32,15 @@ class ProductService
             ->setDescription($input->description)
             ->setPrice($input->price);
 
+        // Xiao: Si usa il metodo persist() dell'EntityManager per salvare il nuovo prodotto nel database
         $this->entityManager->persist($product);
+        // Xiao: Si usa il metodo flush() dell'EntityManager per eseguire effettivamente la query di inserimento nel database.
         $this->entityManager->flush();
 
         return $product;
     }
 
+    // Xiao: Questo metodo si usa per aggiornare un prodotto esistente nel database a partire dai dati forniti in un oggetto ProductInput.
     public function update(Product $product, ProductInput $input): Product
     {
         $product
@@ -48,6 +53,7 @@ class ProductService
         return $product;
     }
 
+    // Xiao: Questo metodo si usa per eliminare un prodotto esistente dal database.
     public function delete(Product $product): void
     {
         $this->entityManager->remove($product);
