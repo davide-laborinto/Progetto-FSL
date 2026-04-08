@@ -1,0 +1,12 @@
+#!/usr/bin/env php
+<?php
+
+if (!is_file(dirname(__DIR__).'/vendor/autoload.php')) {
+    fwrite(STDERR, "Dependencies missing. Run: composer install\n");
+    exit(1);
+}
+
+require dirname(__DIR__).'/vendor/autoload.php';
+
+$application = new Symfony\Bridge\PhpUnit\TextUI\Command();
+$application->run($_SERVER['argv'], true);
